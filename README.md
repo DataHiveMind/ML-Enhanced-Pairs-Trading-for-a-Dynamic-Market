@@ -86,9 +86,6 @@ Following backtest execution across 1,006 trading days (2020–2023), the pre-re
 
 ## 🛡️ 5. Falsification & Stress-Testing Suite
 
-###  Robustness Testing & Falsification Suite
-To prove the mathematical validity and absence of look-ahead leakage within our machine learning architecture, the pipeline was subjected to three distinct adversarial stress-testing protocols. Under a **Synthetic Cointegration-Break Injection**, a permanent daily random-walk drift was introduced mid-test (at step 250); the Shielded DRL model successfully detected the regime shift and rapidly terminated positions, cutting losses at a maximum drawdown of **$38.33** compared to the unshielded model which suffered a catastrophic **$94.68** drawdown. Under a **Randomized Placebo Shuffle**, where date order and asset mappings were permuted, the engine converged to a highly negative Net Sharpe of **-3.26**, validating that the strategy does not extract spurious returns from randomized distributions. Lastly, a **Friction Sensitivity Grid** was swept across 1x (5 bps), 2x (10 bps), and 3x (15 bps) transaction cost scales. The Shielded DRL Policy maintained robust net profitability throughout, demonstrating structural capacity up to 15 bps half-spreads and 450 bps annualized borrow costs.
-
 ### Test A: Cointegration-Break Injection (Structural Robustness)
 At step 252, a permanent random walk drift was injected into the pair, breaking cointegration permanently:
 *   **Unshielded DRL** failed to adjust, suffering a massive drawdown of **$94.68** and expanding 99% CVaR to **-$11.44**.
